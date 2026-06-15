@@ -1,0 +1,170 @@
+/* ============================================================
+   EXPNIC — DESIGN SYSTEM & GLOBAL STYLES
+   ============================================================ */
+
+/* ---------- CSS CUSTOM PROPERTIES ---------- */
+:root {
+  /* Colors — Light Theme */
+  --bg-primary: #f0f2f8;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f8f9fc;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.45);
+
+  --text-primary: #1a1d2e;
+  --text-secondary: #5a5f7a;
+  --text-muted: #8e93ab;
+
+  --accent-primary: #6c5ce7;
+  --accent-primary-light: #a29bfe;
+  --accent-primary-dark: #5a4bd1;
+  --accent-gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+  --accent-gradient-warm: linear-gradient(135deg, #fd79a8 0%, #e17055 100%);
+
+  --green: #00b894;
+  --green-bg: rgba(0, 184, 148, 0.12);
+  --red: #e17055;
+  --red-bg: rgba(225, 112, 85, 0.12);
+  --blue: #0984e3;
+  --blue-bg: rgba(9, 132, 227, 0.12);
+  --orange: #fdcb6e;
+  --orange-bg: rgba(253, 203, 110, 0.12);
+  --pink: #fd79a8;
+  --pink-bg: rgba(253, 121, 168, 0.12);
+  --teal: #00cec9;
+  --teal-bg: rgba(0, 206, 201, 0.12);
+
+  --shadow-sm: 0 2px 8px rgba(26, 29, 46, 0.06);
+  --shadow-md: 0 4px 20px rgba(26, 29, 46, 0.08);
+  --shadow-lg: 0 8px 40px rgba(26, 29, 46, 0.12);
+  --shadow-xl: 0 20px 60px rgba(26, 29, 46, 0.15);
+  --shadow-glow: 0 0 30px rgba(108, 92, 231, 0.25);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- DARK THEME ---------- */
+body.dark {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #16162a;
+  --bg-glass: rgba(26, 26, 46, 0.75);
+  --bg-glass-strong: rgba(26, 26, 46, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #eef0f6;
+  --text-secondary: #a0a5c0;
+  --text-muted: #636882;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- GLOBAL RESET ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+/* Animated background orbs */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.4;
+  z-index: -1;
+  pointer-events: none;
+  animation: floatOrb 20s ease-in-out infinite;
+}
+
+body::before {
+  width: 600px;
+  height: 600px;
+  background: var(--accent-primary);
+  top: -200px;
+  right: -200px;
+  opacity: 0.12;
+}
+
+body::after {
+  width: 500px;
+  height: 500px;
+  background: var(--pink);
+  bottom: -150px;
+  left: -150px;
+  opacity: 0.1;
+  animation-delay: -10s;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover {
+  color: var(--accent-primary-dark);
+}
+
+/* ---------- SCROLLBAR ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ---------- SELECTION ---------- */
+::selection {
+  background: var(--accent-primary);
+  color: #fff;
+}
